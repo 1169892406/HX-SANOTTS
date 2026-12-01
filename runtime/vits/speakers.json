@@ -1,0 +1,1272 @@
+{
+ "source": "AISHELL-3 spk-info.txt + train/content.txt",
+ "asset_key": "tts.vits-zh-aishell3",
+ "order": [
+  "SSB0005",
+  "SSB0009",
+  "SSB0011",
+  "SSB0012",
+  "SSB0016",
+  "SSB0018",
+  "SSB0033",
+  "SSB0038",
+  "SSB0043",
+  "SSB0057",
+  "SSB0073",
+  "SSB0080",
+  "SSB0112",
+  "SSB0122",
+  "SSB0133",
+  "SSB0139",
+  "SSB0145",
+  "SSB0149",
+  "SSB0193",
+  "SSB0197",
+  "SSB0200",
+  "SSB0241",
+  "SSB0246",
+  "SSB0261",
+  "SSB0267",
+  "SSB0273",
+  "SSB0287",
+  "SSB0288",
+  "SSB0299",
+  "SSB0307",
+  "SSB0309",
+  "SSB0315",
+  "SSB0316",
+  "SSB0323",
+  "SSB0338",
+  "SSB0339",
+  "SSB0341",
+  "SSB0342",
+  "SSB0354",
+  "SSB0366",
+  "SSB0375",
+  "SSB0379",
+  "SSB0380",
+  "SSB0382",
+  "SSB0385",
+  "SSB0393",
+  "SSB0394",
+  "SSB0395",
+  "SSB0407",
+  "SSB0415",
+  "SSB0426",
+  "SSB0427",
+  "SSB0434",
+  "SSB0435",
+  "SSB0470",
+  "SSB0482",
+  "SSB0502",
+  "SSB0534",
+  "SSB0535",
+  "SSB0539",
+  "SSB0544",
+  "SSB0565",
+  "SSB0570",
+  "SSB0578",
+  "SSB0588",
+  "SSB0590",
+  "SSB0594",
+  "SSB0599",
+  "SSB0601",
+  "SSB0603",
+  "SSB0606",
+  "SSB0607",
+  "SSB0609",
+  "SSB0614",
+  "SSB0623",
+  "SSB0629",
+  "SSB0631",
+  "SSB0632",
+  "SSB0666",
+  "SSB0668",
+  "SSB0671",
+  "SSB0686",
+  "SSB0700",
+  "SSB0710",
+  "SSB0720",
+  "SSB0723",
+  "SSB0737",
+  "SSB0746",
+  "SSB0748",
+  "SSB0751",
+  "SSB0758",
+  "SSB0760",
+  "SSB0762",
+  "SSB0778",
+  "SSB0780",
+  "SSB0784",
+  "SSB0786",
+  "SSB0794",
+  "SSB0817",
+  "SSB0851",
+  "SSB0863",
+  "SSB0871",
+  "SSB0887",
+  "SSB0913",
+  "SSB0915",
+  "SSB0919",
+  "SSB0935",
+  "SSB0966",
+  "SSB0987",
+  "SSB1008",
+  "SSB1020",
+  "SSB1024",
+  "SSB1050",
+  "SSB1055",
+  "SSB1056",
+  "SSB1064",
+  "SSB1072",
+  "SSB1091",
+  "SSB1096",
+  "SSB1100",
+  "SSB1108",
+  "SSB1115",
+  "SSB1125",
+  "SSB1131",
+  "SSB1136",
+  "SSB1138",
+  "SSB1161",
+  "SSB1203",
+  "SSB1204",
+  "SSB1218",
+  "SSB1221",
+  "SSB1253",
+  "SSB1320",
+  "SSB1341",
+  "SSB1366",
+  "SSB1377",
+  "SSB1383",
+  "SSB1385",
+  "SSB1392",
+  "SSB1393",
+  "SSB1408",
+  "SSB1431",
+  "SSB1437",
+  "SSB1448",
+  "SSB1555",
+  "SSB1563",
+  "SSB1567",
+  "SSB1575",
+  "SSB1585",
+  "SSB1593",
+  "SSB1607",
+  "SSB1624",
+  "SSB1625",
+  "SSB1630",
+  "SSB1650",
+  "SSB1670",
+  "SSB1684",
+  "SSB1686",
+  "SSB1699",
+  "SSB1711",
+  "SSB1759",
+  "SSB1806",
+  "SSB1828",
+  "SSB1831",
+  "SSB1832",
+  "SSB1837",
+  "SSB1846",
+  "SSB1863",
+  "SSB1878",
+  "SSB1891",
+  "SSB1918",
+  "SSB1935",
+  "SSB1939",
+  "SSB1956"
+ ],
+ "meta": {
+  "SSB1837": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0578": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1216": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1161": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0016": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1365": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1759": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0588": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0534": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0380": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0273": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1863": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1125": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1872": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0993": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0666": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0668": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0395": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1831": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1064": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1219": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1322": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1002": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1878": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0415": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1781": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0631": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0686": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1328": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0366": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1100": {
+   "gender": "male",
+   "age_group": "C",
+   "accent": "south"
+  },
+  "SSB0241": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0966": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1340": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0762": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0073": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0632": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0915": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0748": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1956": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1056": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0716": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0629": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1806": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0599": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0720": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0385": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0809": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0342": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "others"
+  },
+  "SSB0760": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1253": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1575": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0863": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1110": {
+   "gender": "female",
+   "age_group": "D",
+   "accent": "north"
+  },
+  "SSB0200": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1215": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0375": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1828": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0737": {
+   "gender": "female",
+   "age_group": "D",
+   "accent": "north"
+  },
+  "SSB0341": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0009": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0309": {
+   "gender": "female",
+   "age_group": "D",
+   "accent": "north"
+  },
+  "SSB1055": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB1448": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1176": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1001": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0193": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0710": {
+   "gender": "male",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0427": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0338": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1131": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1108": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0149": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0736": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1555": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0614": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB1072": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1728": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1382": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0851": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1585": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1891": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB1393": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1274": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1204": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1452": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0570": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0780": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1593": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0913": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1302": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0323": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1135": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0382": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0887": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1625": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "south"
+  },
+  "SSB1366": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0693": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0594": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1686": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0012": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0139": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0751": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0606": {
+   "gender": "female",
+   "age_group": "D",
+   "accent": "north"
+  },
+  "SSB1341": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0145": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1136": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0339": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0482": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0502": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1650": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0817": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0261": {
+   "gender": "male",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0316": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0033": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0723": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1008": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0700": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1457": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0601": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1809": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1739": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0407": {
+   "gender": "male",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0426": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0470": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0935": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0822": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0746": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0758": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1221": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0038": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1624": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0133": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0778": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0702": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1383": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1563": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1670": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1096": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0299": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1711": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1810": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1115": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1684": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1402": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB1918": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0246": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1607": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1437": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0011": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0288": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0539": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0394": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0379": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1187": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0671": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0544": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0005": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1846": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0122": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1630": {
+   "gender": "male",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB1399": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1567": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "others"
+  },
+  "SSB0267": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB1392": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0287": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0717": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0018": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0315": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1126": {
+   "gender": "female",
+   "age_group": "A",
+   "accent": "north"
+  },
+  "SSB1320": {
+   "gender": "female",
+   "age_group": "D",
+   "accent": "north"
+  },
+  "SSB0919": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0623": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0871": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0786": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1024": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1935": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0794": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1832": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1000": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB1431": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0535": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1782": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0354": {
+   "gender": "female",
+   "age_group": "D",
+   "accent": "north"
+  },
+  "SSB0393": {
+   "gender": "female",
+   "age_group": "A",
+   "accent": "north"
+  },
+  "SSB0057": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1385": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1050": {
+   "gender": "female",
+   "age_group": "D",
+   "accent": "north"
+  },
+  "SSB0435": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1197": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1939": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1239": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0434": {
+   "gender": "male",
+   "age_group": "D",
+   "accent": "north"
+  },
+  "SSB1020": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1091": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1745": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0565": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0711": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0603": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0749": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0997": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0590": {
+   "gender": "male",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0784": {
+   "gender": "male",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB1699": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0607": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB1902": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0043": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1138": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1408": {
+   "gender": "male",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB1218": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB1377": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0609": {
+   "gender": "male",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0987": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0080": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  },
+  "SSB0307": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "north"
+  },
+  "SSB0197": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "south"
+  },
+  "SSB1203": {
+   "gender": "female",
+   "age_group": "C",
+   "accent": "north"
+  },
+  "SSB0112": {
+   "gender": "female",
+   "age_group": "B",
+   "accent": "south"
+  }
+ }
+}

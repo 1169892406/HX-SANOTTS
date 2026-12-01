@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HX-SANOTTS Worker —— 本地播报（sanoTTS）插件的主进程。
+"""HX-SANOTTS Worker —— 本地播报（sanoTTS / VITS）插件的主进程。
 
 # 与宿主的关系
 
@@ -12,10 +12,24 @@ PYTHONPATH = 同一目录，通过 **stdin/stdout 的 JSON lines** 收发（与 
 `op` 就是 manifest 里声明的工具名（prepare/health/drain 是宿主保留的控制面）。
 一轮调用**串行**（宿主侧同一实例加锁），所以这里不需要给状态加锁。
 
+# 两条合成后端（1.1 起）
+
+| voice 取值      | 后端              | 模型                         | 音色数 |
+|-----------------|------------------|------------------------------|--------|
+| `zh`（旧，默认）| sanoTTS piperlite| runtime/models/zh（1.55M 参数）| 1     |
+| `vits:<sid>`    | VITS 多说话人    | data/voice-models/tts.vits-zh-aishell3 | 174 |
+
+**旧值 `zh` 继续有效**：1.0.x 的配置（`voice: "zh"`）原样能加载、照旧出声。
+新写法 `vits:<sid>` 里 sid 是 0..173 的说话人编号。
+
+为什么是两条而不是把旧的换掉：旧的 piperlite 语音包只有 3.1 MB、装载 0.1 s、
+内存占用小，是"永远能出声"的保底；VITS 是 118 MB、装载 0.8 s，但给了 174 个
+音色。两条并存，用户不选 VITS 时就完全不受影响。
+
 # 为什么音频要分块
 
 宿主不是唯一调用方：插件自带的配置页也调它（`plugin.tool.call`），而两者对单次
-应答都有量级限制。一句中文 22050 Hz/16-bit 大约 44 KB/秒，十秒就 440 KB —— 一次
+应答都有量级限制。一句中文 8000 Hz/16-bit 约 16 KB/秒，十秒就 160 KB —— 一次
 塞回去会让"能听"和"传不出去"互相矛盾。所以：
 
   · `speak` 先合成，把 WAV 整段留在内存（按 utterance_id 索引，保留最近 4 条），
@@ -26,7 +40,8 @@ PYTHONPATH = 同一目录，通过 **stdin/stdout 的 JSON lines** 收发（与 
 # 线程与内存
 
 不建线程、不开 socket、不写临时文件：一份 .so（C 推理）+ 一段 PCM 就在本进程内存里。
-`max_memory_mb=256` 对 1.55M 参数的模型 + 单条 utterance 足够（实测峰值 < 40 MB）。
+VITS 后端的模型 118 MB（fp32 权重，onnxruntime 常驻约 300-400 MB），
+所以 manifest 的 limits.max_memory_mb 从 256 提到 1024。
 """
 from __future__ import annotations
 
@@ -46,8 +61,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import sanotts_zh as zh  # noqa: E402  （本地模块，见同目录 sanotts_zh.py）
+import sanotts_vits as vits  # noqa: E402  （本地模块，见同目录 sanotts_vits.py）
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 CHUNK_BYTES = 48 * 1024
 KEEP_UTTERANCES = 4
 
@@ -66,10 +82,50 @@ MAX_TOKENS = 432
 IDS_PER_HAN = 4
 ENGINE_CHAR_CAP = MAX_TOKENS // IDS_PER_HAN   # 108
 
+# VITS 后端的单次字数上限。
+#
+# VITS 的 duration predictor 没有 432 那个硬上限（那是 piperlite 语音包的
+# max_tokens），实测十几字到一百多字都正常。为了两条后端的行为一致、
+# 也为了避免一次合成太长导致宿主应答超时，这里给 VITS 用**同一个** 108 字
+# 的上限 —— 同一段文案在两个音色下都能播，用户不会遇到"换个音色就超长"。
+VITS_CHAR_CAP = 108
+
+# VITS 音色 id 的前缀（配置值形如 "vits:12"）。
+VITS_PREFIX = "vits:"
+# 旧音色值（1.0.x 唯一值）。**必须继续有效** —— 旧配置要能原样加载。
+LEGACY_VOICE = "zh"
+
 
 def _log(msg: str) -> None:
     """日志走 stderr：stdout 是协议通道，写一个字节都会破坏 JSON lines。"""
     print(f"[sanotts] {msg}", file=sys.stderr, flush=True)
+
+
+def parse_voice(voice: str):
+    """把配置里的 voice 值解析成 (backend, sid)。
+
+    返回 ("legacy", 0) 或 ("vits", sid)。
+
+    兼容性契约（**不能破坏旧配置**）：
+    · "zh"        → 旧的 sanoTTS piperlite 音色（1.0.x 的唯一值）
+    · "vits:<n>"  → VITS 第 n 个说话人
+    · 非法值      → 退回旧音色（而不是报错让插件起不来）
+    """
+    raw = (voice or "").strip()
+    if not raw:
+        return ("legacy", 0)
+    if raw == LEGACY_VOICE:
+        return ("legacy", 0)
+    if raw.startswith(VITS_PREFIX):
+        tail = raw[len(VITS_PREFIX):].strip()
+        try:
+            return ("vits", int(tail))
+        except ValueError:
+            return ("legacy", 0)
+    # 纯数字也接受（"12"），方便手填配置。
+    if raw.isdigit():
+        return ("vits", int(raw))
+    return ("legacy", 0)
 
 
 class Engine:
@@ -78,16 +134,24 @@ class Engine:
     def __init__(self) -> None:
         self.lib = None
         self.table: zh.PhonemeTable | None = None
-        self.voice = "zh"
+        self.voice = LEGACY_VOICE
         self.sample_rate = 22050
         self.model_dir = HERE / "models" / "zh"
         self.loaded_at = 0.0
         self.load_error = ""
         self.stats = {"synth_calls": 0, "last_ms": 0.0, "last_frames": 0}
+        # VITS 后端：**按需装载**（第一次用 VITS 音色时才加载那 118 MB 模型）。
+        self.vits: vits.VitsEngine | None = None
+        self.vits_error = ""
 
     # ---- 装载 ----
 
     def load(self) -> None:
+        """装载旧后端（sanoTTS piperlite）。
+
+        失败**不抛给宿主**：health 要说清原因，而且 VITS 后端可能仍然可用
+        （两条后端互相独立）。
+        """
         if self.lib is not None:
             return
         started = time.time()
@@ -128,9 +192,29 @@ class Engine:
         self.loaded_at = time.time()
         _log(f"engine ready in {self.loaded_at - started:.2f}s sr={self.sample_rate}")
 
+    def load_vits(self) -> vits.VitsEngine:
+        """装载 VITS 后端（按需）。失败时抛异常，调用方转成清晰错误。"""
+        if self.vits is None:
+            eng = vits.VitsEngine()
+            eng.load()
+            self.vits = eng
+        return self.vits
+
     # ---- 合成 ----
 
-    def synthesize(self, text: str, speed: float) -> tuple[bytes, dict]:
+    def synthesize(self, text: str, speed: float, voice: str = ""):
+        """合成一句文本，返回 (wav bytes, meta)。
+
+        按 voice 选后端；两条后端的 meta 字段保持同一形状
+        （voice/sample_rate/format/bytes/samples/duration_ms/sha256…），
+        这样调用方（播报链路、配置页）不需要区分后端。
+        """
+        backend, sid = parse_voice(voice or self.voice)
+        if backend == "vits":
+            return self._synthesize_vits(text, speed, sid)
+        return self._synthesize_legacy(text, speed)
+
+    def _synthesize_legacy(self, text: str, speed: float):
         if self.lib is None:
             self.load()
         assert self.lib is not None and self.table is not None
@@ -160,6 +244,8 @@ class Engine:
         self.stats["last_frames"] = int(frames.value)
         meta = {
             "voice": self.voice,
+            "engine": "sanotts-piperlite",
+            "speaker_id": 0,
             "sample_rate": self.sample_rate,
             "format": "wav/pcm_s16le/mono",
             "bytes": len(wav),
@@ -172,6 +258,28 @@ class Engine:
             "rtf": round(elapsed / max(duration_ms / 1000.0, 1e-6), 3),
             "sha256": hashlib.sha256(wav).hexdigest(),
         }
+        return wav, meta
+
+    def _synthesize_vits(self, text: str, speed: float, sid: int):
+        eng = self.load_vits()
+        if eng.num_speakers <= 0:
+            raise RuntimeError("VITS 模型里没有说话人")
+        # sid 越界夹到合法范围：音色是**展示项**，用户从 App 选第 200 个
+        # 而模型只有 174 个时，报错会让"播报"整个失败；夹到范围内至少能出声。
+        # 与平台侧 voicesvc/synthesizer.go 的做法一致。
+        real_sid = max(0, min(int(sid), eng.num_speakers - 1))
+        samples, meta = eng.synthesize(text, real_sid, speed)
+        pcm16 = vits.floats_to_pcm16(samples)
+        wav = _wav_bytes(pcm16, eng.sample_rate)
+        meta = dict(meta)
+        meta.update({
+            "voice": f"{VITS_PREFIX}{real_sid}",
+            "engine": "vits-sherpa-onnx",
+            "speaker_id": real_sid,
+            "bytes": len(wav),
+            "sha256": hashlib.sha256(wav).hexdigest(),
+            "model_dir": eng._resolved_dir,
+        })
         return wav, meta
 
 
@@ -209,6 +317,13 @@ class Worker:
         except Exception as exc:  # 装载失败不抛给宿主：health 要说清原因
             self.engine.load_error = str(exc)
             _log(f"prepare 失败：{exc}")
+        # VITS 后端**不预热**：它 118 MB，只有用户真的选了 VITS 音色才值得装。
+        # 但要在这里报"能不能用"（模型目录在不在），让 status 如实反映。
+        try:
+            self.engine.vits.resolve_model_dir()
+            self.engine.vits_error = ""
+        except Exception as exc:
+            self.engine.vits_error = str(exc)
         return {"ok": not self.engine.load_error, "voice": self.engine.voice,
                 "sample_rate": self.engine.sample_rate, "error": self.engine.load_error}
 
@@ -226,21 +341,69 @@ class Worker:
     # ---- 工具 ----
 
     def tool_voices(self, _req: dict) -> dict:
+        """音色清单。
+
+        形状：{"voices": [...], "bundled": bool} —— 与 1.0.x 一致（不多不少），
+        每个条目同时带 `id`/`value`（平台下拉的取值）与 `name`/`label`（人话标签）。
+
+        旧音色（zh）**排在第一**，且 `id` 就是 "zh" —— 旧配置的语义不变。
+        """
+        voices = [{
+            "id": LEGACY_VOICE,
+            "value": LEGACY_VOICE,
+            "name": "标准普通话（小雅）",
+            "label": "标准普通话（小雅）",
+            "language": "zh_CN",
+            "engine": "sanoTTS piperlite",
+            "parameters": 1554284,
+            "sample_rate": 22050,
+            "weights_sha256": _sha256_file(self.engine.model_dir / "weights.fp16.bin"),
+            "license": "权重 GPL-3.0（上游 ampixa/sanoTTS），推理代码 MIT",
+            "enabled": True,
+        }]
+        vits_voices = []
+        vits_ready = True
+        vits_error = ""
+        try:
+            eng = self.engine.load_vits()
+            vits_voices = vits.build_voice_list(eng)
+        except Exception as exc:
+            vits_ready = False
+            vits_error = str(exc)
+            _log(f"VITS 音色清单不可用：{exc}")
+        for item in vits_voices:
+            item["engine"] = "VITS sherpa-onnx"
+            item["license"] = "权重 Apache-2.0（AISHELL-3 / vits-zh-aishell3），推理 Apache-2.0（sherpa-onnx）"
+            voices.append(item)
+
         return {
-            "voices": [{
-                "id": "zh",
-                "name": "标准普通话（小雅）",
-                "language": "zh_CN",
-                "engine": "sanoTTS piperlite",
-                "parameters": 1554284,
-                "sample_rate": 22050,
-                "weights_sha256": _sha256_file(self.engine.model_dir / "weights.fp16.bin"),
-                "license": "权重 GPL-3.0（上游 ampixa/sanoTTS），推理代码 MIT",
-            }],
+            "voices": voices,
             "bundled": True,
+            # 附加信息（**不影响**既有字段的形状）
+            "default": LEGACY_VOICE,
+            "groups": [
+                {"id": "legacy", "name": "内置音色", "count": 1},
+                {"id": "vits", "name": "VITS 多说话人", "count": len(vits_voices)},
+            ],
+            "vits_available": vits_ready,
+            "vits_error": vits_error,
+            "vits_model": vits.MODEL_ASSET_KEY,
         }
 
     def tool_status(self, _req: dict) -> dict:
+        vits_info = {"loaded": self.engine.vits is not None,
+                     "available": not self.engine.vits_error,
+                     "error": self.engine.vits_error}
+        if self.engine.vits is not None:
+            vits_info["sample_rate"] = self.engine.vits.sample_rate
+            vits_info["speakers"] = self.engine.vits.num_speakers
+            vits_info["model_dir"] = self.engine.vits._resolved_dir
+            vits_info["stats"] = dict(self.engine.vits.stats)
+        else:
+            try:
+                vits_info["model_dir"] = self.engine.vits.resolve_model_dir()
+            except Exception:
+                pass
         return {
             "plugin": "hx.sanotts",
             "version": VERSION,
@@ -252,6 +415,7 @@ class Worker:
             "cache": {"utterances": len(self.utterances), "keep": KEEP_UTTERANCES},
             "stats": dict(self.engine.stats),
             "lexicon": zh.lexicon_stats(),
+            "vits": vits_info,
             # 生效的字数上限 = min(配置, 模型能力)：两者都要报出来，
             # 否则用户改了配置却看不到"其实被模型压着"。
             "max_chars_effective": self._char_cap(),
@@ -287,8 +451,15 @@ class Worker:
             )
         speed = float(req.get("speed") or self.config.get("speed") or 1.0)
         speed = max(0.5, min(2.0, speed))
-        wav, meta = self.engine.synthesize(text, speed)
-        uid = hashlib.sha256((text + "|" + str(speed)).encode()).hexdigest()[:16]
+        # 音色：请求参数优先，其次配置（"zh" 或 "vits:<sid>"）。
+        voice = str(req.get("voice") or self.config.get("voice") or LEGACY_VOICE)
+        try:
+            wav, meta = self.engine.synthesize(text, speed, voice)
+        except Exception as exc:
+            raise ToolError("PLUGIN_CALL_FAILED", f"合成失败：{exc}")
+        # utterance_id 要**包含音色**：同一段文本用不同音色是不同的音频，
+        # 用同一个 id 会让 audio_chunk 取到别的音色的音频。
+        uid = hashlib.sha256((text + "|" + str(speed) + "|" + meta["voice"]).encode()).hexdigest()[:16]
         self.utterances[uid] = {"wav": wav, "meta": meta}
         if uid in self.order:
             self.order.remove(uid)

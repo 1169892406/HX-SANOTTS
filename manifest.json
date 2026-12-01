@@ -3,7 +3,7 @@
   "api_version": "2",
   "plugin_id": "hx.sanotts",
   "name": "本地播报 · sanoTTS",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "service_integration",
   "runtime": "python",
   "publisher": {
@@ -17,7 +17,7 @@
   },
   "description": "本地中文语音播报：把一句话在本机合成成 WAV，完全离线、不联网、不上传文本。引擎是 sanoTTS 的 zh_CN 语音包（1.55M 参数，piperlite 图），推理用插件自带的 C 内核（无 numpy、无 Python 依赖），音色为标准普通话「小雅」。工具：speak（文本→WAV，分块取回）、audio_chunk、voices、status；插件自带配置页可直接试听。",
   "homepage": "https://github.com/1169892406/HX-SANOTTS",
-  "changelog": "1.0.0 首个版本：把 sanoTTS 的中文语音包接进 HOMEX。推理是自带的 C 移植（runtime/sanotts.c，逐条对照 pypkg/sanotts/models.py，与 numpy 参考实现逐样本相关 1.000000），因此插件不需要 numpy、不需要联网、不需要 espeak；文本前端是 sanoTTS 的中文 pinyin 前端（runtime/sanotts_zh.py，含 pypinyin 词表与教师读音/变调修正）。音频按 48 KiB 分块经 audio_chunk 取回，因为宿主单次应答有量级限制。语音权重来自上游 ampixa/sanoTTS（GPL-3.0），随包分发，SHA-256 在 voices/status 里可核对。",
+  "changelog": "1.1.0 双后端：新增 VITS 多说话人音色（tts.vits-zh-aishell3，174 个音色），配置写法 `vits:<0-173>`；旧的 `zh` 继续有效原样出声（piperlite 只有 3.1 MB、0.1s 装载，作为\"永远能出声\"的保底）。VITS 118 MB 按需装载，只在真正选它时才占内存，因此 limits.max_memory_mb 从 256 提到 1024。\n\n1.0.0 首个版本：把 sanoTTS 的中文语音包接进 HOMEX。推理是自带的 C 移植（runtime/sanotts.c，逐条对照 pypkg/sanotts/models.py，与 numpy 参考实现逐样本相关 1.000000），因此插件不需要 numpy、不需要联网、不需要 espeak；文本前端是 sanoTTS 的中文 pinyin 前端（runtime/sanotts_zh.py，含 pypinyin 词表与教师读音/变调修正）。音频按 48 KiB 分块经 audio_chunk 取回，因为宿主单次应答有量级限制。语音权重来自上游 ampixa/sanoTTS（GPL-3.0），随包分发，SHA-256 在 voices/status 里可核对。",
   "permissions": [
     "config.read"
   ],
@@ -54,7 +54,10 @@
         ],
         "default": "zh",
         "title": "音色",
-        "description": "播报音色。当前随包带一条中文语音包 zh（标准普通话，sanoTTS zh_CN-xiao_ya-medium，22050 Hz）。换音色需要换语音包而不是改这一格，所以它是单选而不是下拉。"
+        "description": "播报音色。当前随包带一条中文语音包 zh（标准普通话，sanoTTS zh_CN-xiao_ya-medium，22050 Hz）。换音色需要换语音包而不是改这一格，所以它是单选而不是下拉。",
+        "x-enum-labels": {
+          "zh": "标准普通话（小婧）"
+        }
       },
       "speed": {
         "type": "number",
@@ -75,7 +78,7 @@
     }
   },
   "limits": {
-    "max_memory_mb": 256,
+    "max_memory_mb": 1024,
     "execution_timeout_ms": 60000,
     "max_storage_kb": 64
   },
